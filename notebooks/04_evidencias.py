@@ -1,9 +1,13 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 04 — Evidências de execução
-# MAGIC Gera as saídas que devem ser **printadas** e salvas em `docs/evidencias/`:
+# MAGIC Aqui gera as saídas que devem ser **printadas** e salvas em `docs/evidencias/`:
 # MAGIC `execucao_01_full_load.png`, `execucao_02_incremental_sem_novidades.png`, `execucao_03_incremental_com_dados.png`.
-# MAGIC Cole também a saída da query 1 no corpo do Pull Request.
+# MAGIC Está colado também a saída da query 1 no corpo do Pull Request.
 
 # COMMAND ----------
 

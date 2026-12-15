@@ -1,10 +1,23 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 00 — Setup do ambiente (catálogo, schemas, volume e **secret**)
-# MAGIC Rode **uma vez**. Separado do restante do projeto de propósito: o segredo nunca passa pelo repositório.
+# MAGIC Rode **somente uma vez**. Separado do restante do projeto: o segredo nunca passa pelo repositório.
 # MAGIC
-# MAGIC **Como fornecer a connection string sem versionar:** preencha o widget `mongo_uri` (topo do notebook),
-# MAGIC rode as células e, ao final, **limpe o widget** (a última célula remove). Não cole a URI em nenhuma célula.
+# MAGIC **Como fornecer a connection string sem versionar:** Deve ser preenchido o widget `mongo_uri` (no topo do notebook),
+# MAGIC rode as células uma a uma e, ao final, **limpe o widget** (a última célula remove). Não cole a URI em nenhuma célula.
+# MAGIC
+
+# COMMAND ----------
+
+dbutils.widgets.text(
+    "mongo_uri",
+    "",
+    "URI do MongoDB"
+)
 
 # COMMAND ----------
 

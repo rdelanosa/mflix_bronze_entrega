@@ -1,12 +1,16 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
-# MAGIC # 01 — Exploração da origem (sample_mflix)
-# MAGIC Valida volumes, ranges de watermark, o formato de `movies.lastupdated` e o tamanho de `plot_embedding`
+# MAGIC Validando volumes, ranges de watermark, o formato de `movies.lastupdated` e o tamanho de `plot_embedding`
 # MAGIC (queries sugeridas em `docs/SAMPLE_MFLIX.md`). Subsidia as decisões do README.
 
 # COMMAND ----------
 
 # MAGIC %pip install -q pymongo
+# MAGIC %pip install -q pyyaml
 
 # COMMAND ----------
 

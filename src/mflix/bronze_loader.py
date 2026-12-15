@@ -159,26 +159,54 @@ class BronzeLoader:
 
     # ------------------------------------------------------------------- load
     def load_collection(self, cc: CollectionConfig, pending: List[dict]) -> Dict[str, RunMetrics]:
-        """Carrega os arquivos novos da coleção e devolve métricas por execução pendente."""
+        """Carrega os arquivos da coleção listados no manifesto e devolve métricas por execução pendente."""
         fqn = self.ensure_table(cc)
         metrics: Dict[str, RunMetrics] = {}
         for p in pending:
             metrics[p["_ingestion_id"]] = RunMetrics(qtd_lida_origem=int(p["qtd_lida_origem"] or 0),
                                                      qtd_origem_total=int(p["qtd_origem_total"] or 0))
-        if any(int(p["qtd_lida_origem"] or 0) > 0 for p in pending):  # só abre stream se há arquivos novos
-            landing = self.t.landing_dir(cc.collection)
-            stream = (self.spark.readStream.format("cloudFiles")
-                      .option("cloudFiles.format", "text")
-                      .option("pathGlobFilter", "*.jsonl")
-                      .option("cloudFiles.maxFilesPerTrigger", self.t.max_files_per_trigger)
-                      .load(landing)
-                      .select(F.col("value"), F.col("_metadata.file_path").alias("_source_file")))
-            query = (stream.writeStream
-                     .foreachBatch(self._process_batch(cc, fqn, metrics))
-                     .option("checkpointLocation", self.t.checkpoint(cc.collection))
-                     .trigger(availableNow=True)
-                     .start())
-            query.awaitTermination()
+        for p in pending:
+            rid = p["_ingestion_id"]
+            files = list(p.get("arquivos") or [])
+            if not files or int(p["qtd_lida_origem"] or 0) == 0:
+                continue
+            m = metrics[rid]
+            ingestion_ts = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+            raw = self.spark.read.text(files).withColumn("_source_file", F.col("_metadata.file_path"))
+            valid, quarantine = prepare_batch(
+                raw, collection=cc.collection, database=self.cfg.source.database,
+                source_path=self.cfg.source.source_path_label, load_type=cc.modo_carga,
+                ingestion_ts=ingestion_ts)
+            n_landing = raw.count()
+            n_quar = quarantine.count()
+            n_null_id = quarantine.where("reason = 'MISSING_ID'").count()
+            agg = valid.agg(F.count("*").alias("n"), F.countDistinct("_source_id").alias("d")).first()
+            n_valid, n_distinct = int(agg["n"]), int(agg["d"])
+            cand = dedup_exact(valid)
+            n_cand = cand.count()
+            existing = self.spark.table(fqn).select("_source_id", "_record_hash")
+            new_rows = cand.join(existing, ["_source_id", "_record_hash"], "left_anti")
+            before = self.spark.table(fqn).where(F.col("_ingestion_id") == rid).count()
+            (new_rows.select(*BRONZE_COLUMNS).coalesce(self.t.write_partitions)
+             .write.format("delta").mode("append")
+             .option("txnAppId", f"bronze-{cc.collection}-{rid}").option("txnVersion", 0)
+             .saveAsTable(fqn))
+            after = self.spark.table(fqn).where(F.col("_ingestion_id") == rid).count()
+            inserted = after - before
+            if n_quar:
+                (quarantine.coalesce(1).write.format("delta").mode("append")
+                 .option("txnAppId", f"quarantine-{cc.collection}-{rid}").option("txnVersion", 0)
+                 .saveAsTable(self.t.quarantine_fqn))
+            m.qtd_landing += n_landing
+            m.qtd_quarentena += n_quar
+            m.qtd_nulos_id += n_null_id
+            m.qtd_dup_ids_lote += n_valid - n_distinct
+            m.qtd_dup_exata_descartada += n_valid - n_cand
+            m.qtd_inserida_passada += inserted
+            m.qtd_previa_bronze += before
+            m.qtd_ignorada_existente += n_cand - inserted
+            log.info("[%s] run %s: landing=%d quarentena=%d inseridas=%d ignoradas=%d",
+                     cc.collection, rid, n_landing, n_quar, inserted, n_cand - inserted)
 
         # verificação independente pós-escrita
         ids = list(metrics)

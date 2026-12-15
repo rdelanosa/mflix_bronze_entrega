@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 03 — Inserir comentários novos na origem (Execução 3 das evidências)
 # MAGIC Insere 1–3 documentos em `sample_mflix.comments` com `date` **posterior à watermark atual**,

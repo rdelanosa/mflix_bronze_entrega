@@ -1,10 +1,18 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
-# MAGIC # 02 — Executar a pipeline (extract + load) e ver o log
+# MAGIC # 02 — Executando a pipeline (extract + load) e ver o log
 # MAGIC Roda `jobs/ingestion_job` e `jobs/bronze_job` com os mesmos parâmetros.
 # MAGIC * **Execução 1 (full inicial):** `collections` vazio (todas).
 # MAGIC * **Execução 2 (incremental sem novidades):** `collections = comments` (ou `comments,movies`).
 # MAGIC * **Execução 3 (incremental com dados novos):** rode antes o notebook `03_inserir_comentarios_teste`, depois `collections = comments`.
+
+# COMMAND ----------
+
+# MAGIC %pip install -q pyyaml pymongo
 
 # COMMAND ----------
 

@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # bronze_job — LOAD: Landing (Volume) → Bronze (Delta) + control_ingestion_log
 # MAGIC Auto Loader (`cloudFiles`, formato `text`) com `trigger(availableNow=True)` e checkpoint por coleção.
@@ -7,7 +11,7 @@
 
 # COMMAND ----------
 
-# MAGIC %pip install -q pyyaml
+# MAGIC %pip install -q pyyaml pymongo
 
 # COMMAND ----------
 
