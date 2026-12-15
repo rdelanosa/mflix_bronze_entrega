@@ -1,0 +1,59 @@
+{
+  "database": "sample_mflix",
+  "collections": {
+    "movies": {
+      "modo_carga": "incremental",
+      "campo_watermark": "lastupdated",
+      "tipo_watermark": "string",
+      "destino": "bronze.movies",
+      "exclude_fields": [],
+      "required_fields": ["title"],
+      "justificativa": "~21k docs; lastupdated é STRING 'YYYY-MM-DD HH:MM:SS.nnnnnnnnn' (comparação lexicográfica válida, formato validado a cada execução)"
+    },
+    "comments": {
+      "modo_carga": "incremental",
+      "campo_watermark": "date",
+      "tipo_watermark": "datetime",
+      "destino": "bronze.comments",
+      "exclude_fields": [],
+      "required_fields": ["movie_id", "date"],
+      "justificativa": "maior volume (~50k); date é ISODate nativo -> watermark direta e confiável"
+    },
+    "users": {
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "tipo_watermark": null,
+      "destino": "bronze.users",
+      "exclude_fields": ["password"],
+      "required_fields": ["name", "email"],
+      "justificativa": "~185 docs, dimensão pequena. password (hash bcrypt) excluído na origem por segurança (SAMPLE_MFLIX.md)"
+    },
+    "theaters": {
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "tipo_watermark": null,
+      "destino": "bronze.theaters",
+      "exclude_fields": [],
+      "required_fields": ["theaterId", "location"],
+      "justificativa": "~1,5k docs; GeoJSON aninhado preservado integralmente no documento JSON"
+    },
+    "sessions": {
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "tipo_watermark": null,
+      "destino": "bronze.sessions",
+      "exclude_fields": ["jwt"],
+      "required_fields": ["user_id"],
+      "justificativa": "pode estar vazia (tratada sem erro). jwt (token ativo) excluído na origem por segurança"
+    },
+    "embedded_movies": {
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "tipo_watermark": null,
+      "destino": "bronze.embedded_movies",
+      "exclude_fields": ["plot_embedding"],
+      "required_fields": ["title"],
+      "justificativa": "~3,5k docs; plot_embedding (~12 KB/doc, ~42 MB) excluído por pushdown de projeção (SAMPLE_MFLIX.md)"
+    }
+  }
+}

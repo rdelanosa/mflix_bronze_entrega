@@ -1,0 +1,43 @@
+{
+  "name": "mflix-bronze-ingestion",
+  "description": "sample_mflix (MongoDB) -> Landing -> Bronze. ingestion_job -> bronze_job (executa mesmo se a extração de alguma coleção falhar).",
+  "git_source": {
+    "git_url": "https://github.com/<SEU_USUARIO>/<SEU_FORK>.git",
+    "git_provider": "gitHub",
+    "git_branch": "main"
+  },
+  "schedule": {
+    "quartz_cron_expression": "0 0 3 * * ?",
+    "timezone_id": "America/Fortaleza",
+    "pause_status": "PAUSED"
+  },
+  "max_concurrent_runs": 1,
+  "email_notifications": { "on_failure": ["<seu-email>"] },
+  "parameters": [
+    { "name": "catalog", "default": "meu_catalog" },
+    { "name": "collections", "default": "" }
+  ],
+  "tasks": [
+    {
+      "task_key": "ingestion",
+      "notebook_task": {
+        "notebook_path": "jobs/ingestion_job", "source": "GIT",
+        "base_parameters": { "catalog": "{{job.parameters.catalog}}", "collections": "{{job.parameters.collections}}" }
+      },
+      "max_retries": 2,
+      "min_retry_interval_millis": 60000,
+      "retry_on_timeout": true
+    },
+    {
+      "task_key": "bronze",
+      "depends_on": [{ "task_key": "ingestion" }],
+      "run_if": "ALL_DONE",
+      "notebook_task": {
+        "notebook_path": "jobs/bronze_job", "source": "GIT",
+        "base_parameters": { "catalog": "{{job.parameters.catalog}}", "collections": "{{job.parameters.collections}}" }
+      },
+      "max_retries": 1,
+      "min_retry_interval_millis": 60000
+    }
+  ]
+}

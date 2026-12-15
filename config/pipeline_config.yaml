@@ -1,0 +1,41 @@
+# Configuração da pipeline sample_mflix -> Bronze.
+# NENHUMA credencial aqui: a connection string vem do Databricks Secrets (scope/key abaixo).
+# Qualquer valor pode ser sobrescrito por parâmetro do job (ex.: catalog).
+
+source:
+  type: mongodb
+  database: sample_mflix
+  source_path_label: mongodb_atlas        # vai para a coluna _source_path
+  secret_scope: conn-db                   # criado pelo notebook 00_setup_ambiente
+  secret_key: cnn-mongodb-sampleflix
+  connection:
+    server_selection_timeout_ms: 15000
+    socket_timeout_ms: 300000
+    max_pool_size: 10                     # connection pooling: 1 MongoClient reutilizado
+  extraction:
+    batch_size: 5000                      # tamanho do batch do cursor (não carrega a coleção em memória)
+    max_docs_per_file: 100000             # rotação de arquivos na landing (evita arquivos gigantes)
+    max_workers: 2                        # coleções extraídas em paralelo (threads, I/O bound)
+    exact_count: true                     # count_documents para reconciliação (coleções pequenas)
+  retry:
+    max_attempts: 5
+    base_delay_sec: 2
+    max_delay_sec: 60
+
+target:
+  catalog: meu_catalog                    # sobrescrevível via parâmetro `catalog`
+  landing_schema: landing
+  landing_volume: mflix                   # /Volumes/<catalog>/landing/mflix/<collection>/*.jsonl
+  bronze_schema: bronze
+  manifest_table: ingestion_manifest      # em <catalog>.landing
+  control_table: control_ingestion_log    # em <catalog>.bronze (R5)
+  quarantine_table: quarantine_ingestion  # em <catalog>.bronze (R7)
+  checkpoint_dir: _checkpoints            # dentro do volume de landing
+  write_partitions: 1                     # coalesce na escrita Bronze (evita small files)
+  max_files_per_trigger: 1000             # Auto Loader
+
+# Limiares de qualidade (R8). Percentuais.
+quality:
+  divergence_warn_pct: 0.0   # qualquer divergência origem x destino  -> PARTIAL
+  divergence_fail_pct: 1.0   # divergência acima de 1%                -> FAILED
+  null_key_fail_pct: 1.0     # _source_id nulo: >0% PARTIAL, >1% FAILED

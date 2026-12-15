@@ -1,0 +1,6 @@
+# Dependências de execução (Databricks DBR 15+/serverless já traz pyspark, delta e pyyaml)
+pymongo>=4.6
+pyyaml>=6.0
+# Dependências de teste (local)
+pytest>=8.0
+mongomock>=4.1
