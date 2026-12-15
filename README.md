@@ -119,7 +119,7 @@ O `bronze_job` termina com erro se alguma coleção ficar `FAILED` (o Workflow n
 
 ## 5. Segurança
 * Credencial **somente** no Databricks Secrets (`dbutils.secrets.get`), criada pelo notebook `00`. Mensagens de erro passam por `redact()` antes de serem logadas/persistidas. `tests/test_config.py` falha se aparecer `mongodb://` na configuração.
-* Antes de entregar rode: `git log -p | grep -i "password\|uri\|secret\|token"`. ⚠️ O repositório-base do professor tem histórico com a connection string do Mongo e uma senha de Postgres em `code-samples/` (commit `init`): isso vem **do repositório original**, não deste trabalho — mas confira o que o seu fork carrega (veja "Limitações").
+* Antes de fazer o deployer rode: `git log -p | grep -i "password\|uri\|secret\|token"`. ⚠️ O repositório-base(arquivos originais) tem histórico com a connection string do Mongo e uma senha de Postgres em `code-samples/` (commit `init`): isso vem **do repositório original**, não deste projeto — mas deve ser confirido o que o fork carrega (veja no tópico "Limitações").
 
 ## 6. Observabilidade
 `sql/observabilidade.sql`: volume por dia/coleção, duração, taxa de `FAILED/PARTIAL`, últimas execuções com problema e rastreio de um registro até a execução. Podem ser usadas direto num dashboard Lakeview.
@@ -143,4 +143,4 @@ O `bronze_job` termina com erro se alguma coleção ficar `FAILED` (o Workflow n
 * **Data contract (parcial)** — `required_fields` por coleção, validado a cada extração e registrado em `notas` do manifesto (informativo, não bloqueia).
 
 ## 10. Status de validação
-Testes unitários e a transformação Spark foram executados localmente (44 passando). A execução ponta-a-ponta (Auto Loader + Delta + Unity Catalog) e os prints de `docs/evidencias/` precisam ser gerados **no workspace Databricks do grupo**, seguindo a seção 3.
+Testes unitários e a transformação Spark foram executados localmente (44 passando). A execução ponta-a-ponta (Auto Loader + Delta + Unity Catalog) e os prints de `docs/evidencias/` foram gerados **no workspace do Databricks dessa entrega**, seguindo a seção 3.
