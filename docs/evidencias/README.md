@@ -4,12 +4,9 @@ Salve aqui os prints exigidos pelo `SEND_WORK.md` (gerados no Databricks pelo no
 
 | Arquivo | O que mostrar |
 |---|---|
-| `![alt text](image-6.png)` `![alt text](image-7.png)` `![alt text](image-8.png)` `![alt text](image-9.png)` | Preparação do ambiente. |
-| `![alt text](image-10.png)` `![alt text](image-11.png)` `![alt text](image-12.png)` | Explorando o ambiente. |
-| `![alt text](image-13.png)` `![alt text](image-14.png)` `![alt text](image-15.png)` | Executando a pipeline + Jobs de Extração e Bronze. |
-|`![alt text](image-16.png)` `![alt text](image-17.png)`| Execução com comentários. |
-
-| `![alt text](image-2.png)` `![alt text](image-3.png)` `![alt text](image-4.png)` `![alt text](image-5.png)` | reconciliação, idempotência, rastreabilidade segurança |
+| `execucao_01_full_load.png` | `control_ingestion_log` após a 1ª execução: 6 coleções; `load_type=full` em users/theaters/sessions/embedded_movies; `qtd_lida_origem` batendo com os volumes |
+| `execucao_02_incremental_sem_novidades.png` | 2ª execução (`collections=comments`): `qtd_lida_origem = 0`, `status = SUCCESS` |
+| `execucao_03_incremental_com_dados.png` | 3ª execução, após `03_inserir_comentarios_teste`: `qtd_lida_origem` = nº de comentários inseridos; Bronze sem duplicar os anteriores |
 
 Roteiro:
 1. `00_reset_ambiente` (opcional, para recomeçar do zero) → `02_executar_pipeline` com `collections` vazio → print 1.
