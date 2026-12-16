@@ -13,6 +13,13 @@
 > Saída de: `git log --oneline --author="rdelanosa"` .
 
 ```
-<img width="1253" height="315" alt="image" src="https://github.com/user-attachments/assets/12f0de55-1dfc-44a1-99a7-fcaf44c4efba" />
+(venv) PS D:\Inges_Moder_Dados\mflix_bronze_entrega> git log --oneline --author="rdelanosa"
+298ed5a (HEAD -> main) Ajustes README.md das evidencias
+9383028 (origin/main) Ajustes README.md das evidencias
+f69cee4 Ajustes README.md das evidencias
+3f915b2 Ajustes README.md
+3f7aa28 Ajustes CONTRIBUICOES.md
+7b10419 Ajustes CONTRIBUICOES.md
+f303655 Entrega bronze mflix - Git
 
 ```
