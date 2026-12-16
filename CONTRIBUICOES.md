@@ -13,9 +13,66 @@
 > Saída de: `git log --oneline --author="rdelanosa"` .
 
 ```
-(venv) PS D:\Inges_Moder_Dados\mflix_bronze_entrega> git log --oneline --author="rdelanosa"
-298ed5a (HEAD -> main) Ajustes README.md das evidencias
-9383028 (origin/main) Ajustes README.md das evidencias
+babb388 Update README with new execution images and details
+babb388 Update README with new execution images and details
+5dd6b23 Update README with execution results and images
+b1bd9bb Update README with new evidence images and descriptions
+6074428 Fix image formatting in README.md
+150a601 Update README with image reference for evidence
+914745b Update image reference in README.md
+0ed4bcb Fix Bronze manifest loading and sanitize notebook setup
+9383028 Ajustes README.md das evidencias
+f69cee4 Ajustes README.md das evidencias
+3f915b2 Ajustes README.md
+3f7aa28 Ajustes CONTRIBUICOES.md
+7b10419 Ajustes CONTRIBUICOES.md
+f303655 Entrega bronze mflix - Git
+ff715a2 Revise execution steps and images in README
+babb388 Update README with new execution images and details
+5dd6b23 Update README with execution results and images
+b1bd9bb Update README with new evidence images and descriptions
+6074428 Fix image formatting in README.md
+150a601 Update README with image reference for evidence
+914745b Update image reference in README.md
+0ed4bcb Fix Bronze manifest loading and sanitize notebook setup
+9383028 Ajustes README.md das evidencias
+f69cee4 Ajustes README.md das evidencias
+3f915b2 Ajustes README.md
+3f7aa28 Ajustes CONTRIBUICOES.md
+ff715a2 Revise execution steps and images in README
+babb388 Update README with new execution images and details
+5dd6b23 Update README with execution results and images
+b1bd9bb Update README with new evidence images and descriptions
+6074428 Fix image formatting in README.md
+150a601 Update README with image reference for evidence
+914745b Update image reference in README.md
+0ed4bcb Fix Bronze manifest loading and sanitize notebook setup
+9383028 Ajustes README.md das evidencias
+f69cee4 Ajustes README.md das evidencias
+3f915b2 Ajustes README.md
+3f7aa28 Ajustes CONTRIBUICOES.md
+ff715a2 Revise execution steps and images in README
+babb388 Update README with new execution images and details
+5dd6b23 Update README with execution results and images
+b1bd9bb Update README with new evidence images and descriptions
+6074428 Fix image formatting in README.md
+150a601 Update README with image reference for evidence
+914745b Update image reference in README.md
+0ed4bcb Fix Bronze manifest loading and sanitize notebook setup
+9383028 Ajustes README.md das evidencias
+f69cee4 Ajustes README.md das evidencias
+3f915b2 Ajustes README.md
+3f7aa28 Ajustes CONTRIBUICOES.md
+ff715a2 Revise execution steps and images in README
+babb388 Update README with new execution images and details
+babb388 Update README with new execution images and details
+5dd6b23 Update README with execution results and images
+b1bd9bb Update README with new evidence images and descriptions
+6074428 Fix image formatting in README.md
+150a601 Update README with image reference for evidence
+914745b Update image reference in README.md
+0ed4bcb Fix Bronze manifest loading and sanitize notebook setup
+9383028 Ajustes README.md das evidencias
 f69cee4 Ajustes README.md das evidencias
 3f915b2 Ajustes README.md
 3f7aa28 Ajustes CONTRIBUICOES.md
