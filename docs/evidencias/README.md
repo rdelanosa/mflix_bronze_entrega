@@ -1,6 +1,6 @@
 # Evidências de execução
 
-Salve aqui os prints exigidos pelo `SEND_WORK.md` (gerados no Databricks pelo notebook `notebooks/04_evidencias.py`):
+Print exigidos pelo `SEND_WORK.md` (gerados no Databricks pelo notebook `notebooks/04_evidencias.py`):
 
 | Arquivo | O que mostrar |
 |---|---|
@@ -10,6 +10,8 @@ Salve aqui os prints exigidos pelo `SEND_WORK.md` (gerados no Databricks pelo no
 |<img width="886" height="420" alt="image" src="https://github.com/user-attachments/assets/626a4fc3-1057-488d-bed4-a996f88685f0" /><img width="886" height="263" alt="image" src="https://github.com/user-attachments/assets/97465b79-d43b-4eb3-8ad2-742ca0eea150" /><img width="886" height="525" alt="image" src="https://github.com/user-attachments/assets/2b1fa77e-1f1b-4c28-9ae9-65eccc194682" /> | 2ª execução (`collections=comments`): `qtd_lida_origem = 0`, `status = SUCCESS` |
 |<img width="886" height="407" alt="image" src="https://github.com/user-attachments/assets/1c75567e-2d7c-461f-9c4f-4d46451e70c8" /><img width="886" height="383" alt="image" src="https://github.com/user-attachments/assets/9ce97017-3a65-499a-97ae-1ffa8187e866" /> | 3ª execução, após `03_inserir_comentarios_teste`: `qtd_lida_origem` = nº de comentários inseridos; Bronze sem duplicar os anteriores |
 |<img width="886" height="428" alt="image" src="https://github.com/user-attachments/assets/1138d311-ebab-4ba2-ac8b-ac996d026a26" /><img width="886" height="308" alt="image" src="https://github.com/user-attachments/assets/d647a72b-f895-44a2-9715-cb69c8aec790" /><img width="886" height="348" alt="image" src="https://github.com/user-attachments/assets/0d3a644e-10cd-4d4e-921f-8624bf47d648" /><img width="886" height="494" alt="image" src="https://github.com/user-attachments/assets/33f2ed1d-3b07-4504-86a7-93a23fa0be55" /><img width="1253" height="315" alt="image" src="https://github.com/user-attachments/assets/12f0de55-1dfc-44a1-99a7-fcaf44c4efba" /> | prints complementares (reconciliação, idempotência, segurança) e saída do log |
+
+|<img width="886" height="365" alt="image" src="https://github.com/user-attachments/assets/b116fdd6-7136-4c23-b159-6d0bd2e1853b" /><img width="886" height="332" alt="image" src="https://github.com/user-attachments/assets/416a8a13-f4cb-4b0b-84ed-70a2972e5864" /><img width="886" height="247" alt="image" src="https://github.com/user-attachments/assets/3bad902a-6a51-4f6c-bc75-5c31d9222de9" /><img width="886" height="488" alt="image" src="https://github.com/user-attachments/assets/33c2ccb0-1ea2-4d66-a6bd-230a66086053" /><img width="886" height="427" alt="image" src="https://github.com/user-attachments/assets/a8a78562-d2f6-47bf-b8fb-c2187ade94af" /><img width="886" height="264" alt="image" src="https://github.com/user-attachments/assets/0d800881-5790-46b5-84ef-4bb0f8c2e08a" /> | Observabilidade |
 
 Roteiro:
 1. `00_reset_ambiente` (opcional, para recomeçar do zero) → `02_executar_pipeline` com `collections` vazio → print 1.
