@@ -13,8 +13,6 @@
 > Saída de: `git log --oneline --author="rdelanosa"` .
 
 ```
-Regis Delano
-7b10419 (HEAD -> main, origin/main) Ajustes CONTRIBUICOES.md
-f303655 Entrega bronze mflix - Git
+<img width="1253" height="315" alt="image" src="https://github.com/user-attachments/assets/12f0de55-1dfc-44a1-99a7-fcaf44c4efba" />
 
 ```
