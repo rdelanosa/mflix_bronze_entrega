@@ -4,8 +4,8 @@ Salve aqui os prints exigidos pelo `SEND_WORK.md` (gerados no Databricks pelo no
 
 | Arquivo | O que mostrar |
 |---|---|
-| `<img width="886" height="556" alt="image" src="https://github.com/user-attachments/assets/c3d2cd66-ede5-42eb-8041-5618a24893fe" />
-` | `control_ingestion_log` após a 1ª execução: 6 coleções; `load_type=full` em users/theaters/sessions/embedded_movies; `qtd_lida_origem` batendo com os volumes |
+|<img width="886" height="556" alt="image" src="https://github.com/user-attachments/assets/c3d2cd66-ede5-42eb-8041-5618a24893fe" />
+| `control_ingestion_log` após a 1ª execução: 6 coleções; `load_type=full` em users/theaters/sessions/embedded_movies; `qtd_lida_origem` batendo com os volumes |
 | `execucao_02_incremental_sem_novidades.png` | 2ª execução (`collections=comments`): `qtd_lida_origem = 0`, `status = SUCCESS` |
 | `execucao_03_incremental_com_dados.png` | 3ª execução, após `03_inserir_comentarios_teste`: `qtd_lida_origem` = nº de comentários inseridos; Bronze sem duplicar os anteriores |
 
